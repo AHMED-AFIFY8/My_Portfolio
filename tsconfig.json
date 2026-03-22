@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-  ],
+, "components/About.jsx", "app/page.jsx", "app/layout.jsx", "components/Navbar.jsx", "components/ThemeProvider.jsx"  ],
   "exclude": ["node_modules"]
 }

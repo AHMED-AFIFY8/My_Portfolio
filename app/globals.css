@@ -1,26 +1,52 @@
 @import "tailwindcss";
 
+/* 1. تعريف المتغير الذكي للـ Dark Mode في Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 2. تعريف الألوان الأساسية */
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --card-bg: #f8fafc;
+  --border-color: #e2e8f0;
 }
 
+/* 3. تبديل القيم عند تفعيل كلاس .dark */
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --card-bg: #111827;
+  --border-color: #1e293b;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+/* 4. ربط المتغيرات بـ Tailwind Theme */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card-bg);
+  --color-border-custom: var(--border-color);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* 5. إعدادات الـ Body لضمان تطبيق الألوان على الصفحة كاملة */
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    @apply transition-colors duration-300 antialiased;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* تحسين شكل السكرول بار في الدارك مود */
+.dark ::-webkit-scrollbar {
+  width: 10px;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 5px;
 }
